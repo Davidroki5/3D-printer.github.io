@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+  <style>
+    /* Reset & Fonts */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      padding: 20px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin-bottom: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+
+    .btn-donate {
+      background: #ff9800;
+      color: white;
+    }
+
+    .btn-donate:hover {
+      background: #e68900;
+    }
+
+    .btn-toggle {
+      background: #555;
+      color: white;
+    }
+
+    .btn-toggle:hover {
+      background: #444;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: white;
+      margin-top: 40px;
+    }
+
+    /* Dark Mode Styles */
+    body.dark {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+
+    body.dark header {
+      background: #111;
+    }
+
+    body.dark nav a {
+      color: #ddd;
+    }
+
+    body.dark .card {
+      background: #2a2a2a;
+      box-shadow: 0 4px 8px rgba(255,255,255,0.05);
+    }
+
+    body.dark footer {
+      background: #111;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to My Website</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <a href="https://www.paypal.com/donate" target="_blank">
+        <button class="btn btn-donate">💖 Donate</button>
+      </a>
+      <button class="btn btn-toggle" onclick="toggleMode()">🌙 Toggle Mode</button>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>Hello! This is a simple website made with HTML, CSS, and JavaScript. You can use it as a template for anything you like.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="card">
+      <h2>My Services</h2>
+      <ul>
+        <li>💻 Web Design</li>
+        <li>📱 App Development</li>
+        <li>🎨 Graphic Design</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>Contact Me</h2>
+      <form onsubmit="sendMessage(event)">
+        <label>Name:</label><br>
+        <input type="text" id="name" required><br><br>
+        <label>Message:</label><br>
+        <textarea id="message" rows="5" required></textarea><br><br>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 My Website | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+      alert("Thank you " + name + "! Your message has been received:\n\n" + message);
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
+</body>
+</html>
